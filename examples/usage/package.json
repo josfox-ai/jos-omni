@@ -1,0 +1,1 @@
+{"name":"jos-usage-proof","private":true,"scripts":{"test":"node check.cjs"},"dependencies":{"@josfox/jos-core":"2.1.1"}}

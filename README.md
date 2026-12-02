@@ -10,7 +10,9 @@ JOS Omni documents platform-specific JOSFOX distributions and their availability
 
 ## Current verified distribution
 
-[JOSFOX – JOS Open Standard 2.1.0 on VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=JOSFOX.josfox-jos) has a reachable VSIX, downloaded and hashed on 2026-11-05. This observation does not certify an editor session or compatibility with editor forks. Open VSX returned 404 for the queried `JOSFOX/josfox-jos` identity.
+[JOSFOX – JOS Open Standard 2.1.0 on VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=JOSFOX.josfox-jos) and [Open VSX](https://open-vsx.org/api/JOSFOX/josfox-jos/2.1.0) both served downloadable VSIX artifacts on 2026-12-02. The published Open VSX extension recognized `.jos` files and reported a schema type error in an isolated Antigravity IDE 1.107.0 test. This supersedes the November 5 Open VSX observation; it does not certify every editor host.
+
+See [verified usage and limitations](docs/usage-evidence-2026-12-02.md) and the [reproducible usage checks](examples/usage/check.cjs).
 
 ## Development coverage
 
