@@ -1,0 +1,10 @@
+{
+  "jos": {"version": "2.0.0", "kind": "atom"},
+  "meta": {"name": "a2a-jos-handoff", "version": "1.0.0"},
+  "intention": {
+    "objective": "Receive a JOS task over A2A and return its verified result",
+    "success_criteria": [{"exit": 0}, {"stdout_contains": "JOS_A2A_OK"}]
+  },
+  "guardrails": {"limit": {"seconds": 2, "output_bytes": 4096, "retries": 0}},
+  "execution": {"engine": "shell", "run": ["echo", "JOS_A2A_OK"]}
+}

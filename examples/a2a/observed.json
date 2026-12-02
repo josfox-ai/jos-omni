@@ -1,0 +1,331 @@
+{
+  "passed": true,
+  "protocol": "A2A 0.3.0 JSON-RPC",
+  "a2a_sdk": "0.3.26",
+  "jos_core": "2.1.1",
+  "scope": "real loopback HTTP between separate client and receiver processes; not a production hub deployment",
+  "agent_card": {
+    "capabilities": {
+      "pushNotifications": false,
+      "streaming": false
+    },
+    "defaultInputModes": [
+      "application/vnd.jos+json"
+    ],
+    "defaultOutputModes": [
+      "application/json"
+    ],
+    "description": "Execute the explicitly allowed .jos demonstration and return its receipt.",
+    "name": "JOS A2A reference receiver",
+    "preferredTransport": "JSONRPC",
+    "protocolVersion": "0.3.0",
+    "security": [
+      {
+        "demoBearer": []
+      }
+    ],
+    "securitySchemes": {
+      "demoBearer": {
+        "scheme": "bearer",
+        "type": "http"
+      }
+    },
+    "skills": [
+      {
+        "description": "Run the allowed hello.jos task.",
+        "id": "jos-hello",
+        "inputModes": [
+          "application/vnd.jos+json"
+        ],
+        "name": "JOS task handoff",
+        "outputModes": [
+          "application/json"
+        ],
+        "tags": [
+          "jos",
+          "task-contract"
+        ]
+      }
+    ],
+    "url": "http://127.0.0.1:58062/",
+    "version": "0.1.0"
+  },
+  "request": {
+    "jsonrpc": "2.0",
+    "id": "send-1",
+    "method": "message/send",
+    "params": {
+      "message": {
+        "kind": "message",
+        "role": "user",
+        "messageId": "0f08d06e-106a-48ca-a57c-1bbf6bf76f0a",
+        "parts": [
+          {
+            "kind": "file",
+            "file": {
+              "name": "hello.jos",
+              "mimeType": "application/vnd.jos+json",
+              "bytes": "ewogICJqb3MiOiB7InZlcnNpb24iOiAiMi4wLjAiLCAia2luZCI6ICJhdG9tIn0sCiAgIm1ldGEiOiB7Im5hbWUiOiAiYTJhLWpvcy1oYW5kb2ZmIiwgInZlcnNpb24iOiAiMS4wLjAifSwKICAiaW50ZW50aW9uIjogewogICAgIm9iamVjdGl2ZSI6ICJSZWNlaXZlIGEgSk9TIHRhc2sgb3ZlciBBMkEgYW5kIHJldHVybiBpdHMgdmVyaWZpZWQgcmVzdWx0IiwKICAgICJzdWNjZXNzX2NyaXRlcmlhIjogW3siZXhpdCI6IDB9LCB7InN0ZG91dF9jb250YWlucyI6ICJKT1NfQTJBX09LIn1dCiAgfSwKICAiZ3VhcmRyYWlscyI6IHsibGltaXQiOiB7InNlY29uZHMiOiAyLCAib3V0cHV0X2J5dGVzIjogNDA5NiwgInJldHJpZXMiOiAwfX0sCiAgImV4ZWN1dGlvbiI6IHsiZW5naW5lIjogInNoZWxsIiwgInJ1biI6IFsiZWNobyIsICJKT1NfQTJBX09LIl19Cn0K"
+            }
+          }
+        ]
+      },
+      "configuration": {
+        "blocking": true
+      }
+    }
+  },
+  "response": {
+    "id": "send-1",
+    "jsonrpc": "2.0",
+    "result": {
+      "artifacts": [
+        {
+          "artifactId": "a57a2369-8a2f-4d89-a753-4a6953d5d01d",
+          "name": "jos-execution-receipt",
+          "parts": [
+            {
+              "data": {
+                "result": {
+                  "ok": true,
+                  "code": 0,
+                  "run_id": "run_01M8WA6ZPN1VW0ER1ZKNVMYG6A",
+                  "artifact": "art_46d5db48ccea2e74dccde5af0f1b43c971508a8f476f0b90e616850e5b486e4c",
+                  "receipts": [
+                    {
+                      "receipt": "1",
+                      "run_id": "run_01M8WA6ZPN1VW0ER1ZKNVMYG6A",
+                      "step": "a2a-jos-handoff",
+                      "attempt": 1,
+                      "artifact": "art_46d5db48ccea2e74dccde5af0f1b43c971508a8f476f0b90e616850e5b486e4c",
+                      "input_version": "2.0.0",
+                      "capability": "cap_01M8WA6ZPN4SR0TZMGEJC0MM9C",
+                      "engine": "shell",
+                      "isolation": "none",
+                      "inputs_hash": "sha256:6437c70f6c0b385cf8ddd1a22fa911cd77961cdbc2cc14cea6b90ebf8d064ea7",
+                      "ok": true,
+                      "code": 0,
+                      "criteria": [
+                        {
+                          "check": "exit",
+                          "verdict": "pass",
+                          "pass": true,
+                          "detail": "exit 0 (want 0)"
+                        },
+                        {
+                          "check": "stdout_contains",
+                          "verdict": "pass",
+                          "pass": true,
+                          "detail": "found"
+                        }
+                      ],
+                      "exit": 0,
+                      "signal": null,
+                      "duration_ms": 5,
+                      "input_hash": "sha256:8eecfcd17d4d827fc8caa628a367c0eaaba332f305e93c366501b8724ba8414f",
+                      "output_hash": "sha256:a68171e00a228484584ed0fa591faf2fac3dee15f9f259029973803647f2b6f3",
+                      "truncated": false,
+                      "timeout": false,
+                      "ts": "2026-12-02T21:22:48.668Z",
+                      "prev": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+                      "hash": "sha256:401b836814d152a00a7c85bda20841a157c3c494f21a8613246245cf94fab1c4"
+                    }
+                  ],
+                  "output": {
+                    "stdout": "JOS_A2A_OK\n",
+                    "stderr": ""
+                  },
+                  "duration_ms": 7
+                },
+                "ledger": [
+                  "{\"body\":{\"budget\":{},\"cap\":\"cap_01M8WA6ZPN4SR0TZMGEJC0MM9C\",\"context\":{\"ctx_class\":\"local\",\"host_class\":\"localhost\",\"runtime_class\":\"user\"},\"expires\":\"2026-12-02T22:22:48.661Z\",\"issued\":\"2026-12-02T21:22:48.661Z\",\"object\":{\"artifact\":\"art_46d5db48ccea2e74dccde5af0f1b43c971508a8f476f0b90e616850e5b486e4c\",\"kind\":\"atom\"},\"permissions\":[\"blob:read\",\"engine:jos\",\"engine:shell\",\"fs:read:.\",\"fs:write:.\",\"net:none\",\"shell:enable\",\"storage:read:*\",\"storage:write:*\"],\"subject\":{\"id\":\"local\"},\"trust\":\"local-trusted\"},\"hash\":\"sha256:ddda86123a258fac67b053593ddb5b6545bacca8367d92775f95794a7f9e5858\",\"kind\":\"admit\",\"prev\":\"sha256:0000000000000000000000000000000000000000000000000000000000000000\",\"run\":\"run_01M8WA6ZPN1VW0ER1ZKNVMYG6A\",\"seq\":1,\"ts\":\"2026-12-02T21:22:48.662Z\"}",
+                  "{\"body\":{\"artifact\":\"art_46d5db48ccea2e74dccde5af0f1b43c971508a8f476f0b90e616850e5b486e4c\",\"attempt\":1,\"step\":\"a2a-jos-handoff\"},\"hash\":\"sha256:6f23949a09abd809ca418ace2fcaca9c3a50acc5c2ee87fbed5aa9b01b919409\",\"kind\":\"start\",\"prev\":\"sha256:ddda86123a258fac67b053593ddb5b6545bacca8367d92775f95794a7f9e5858\",\"run\":\"run_01M8WA6ZPN1VW0ER1ZKNVMYG6A\",\"seq\":2,\"ts\":\"2026-12-02T21:22:48.663Z\"}",
+                  "{\"body\":{\"artifact\":\"art_46d5db48ccea2e74dccde5af0f1b43c971508a8f476f0b90e616850e5b486e4c\",\"attempt\":1,\"capability\":\"cap_01M8WA6ZPN4SR0TZMGEJC0MM9C\",\"code\":0,\"criteria\":[{\"check\":\"exit\",\"detail\":\"exit 0 (want 0)\",\"pass\":true,\"verdict\":\"pass\"},{\"check\":\"stdout_contains\",\"detail\":\"found\",\"pass\":true,\"verdict\":\"pass\"}],\"duration_ms\":5,\"engine\":\"shell\",\"exit\":0,\"hash\":\"sha256:401b836814d152a00a7c85bda20841a157c3c494f21a8613246245cf94fab1c4\",\"input_hash\":\"sha256:8eecfcd17d4d827fc8caa628a367c0eaaba332f305e93c366501b8724ba8414f\",\"input_version\":\"2.0.0\",\"inputs_hash\":\"sha256:6437c70f6c0b385cf8ddd1a22fa911cd77961cdbc2cc14cea6b90ebf8d064ea7\",\"isolation\":\"none\",\"ok\":true,\"output_hash\":\"sha256:a68171e00a228484584ed0fa591faf2fac3dee15f9f259029973803647f2b6f3\",\"prev\":\"sha256:0000000000000000000000000000000000000000000000000000000000000000\",\"receipt\":\"1\",\"run_id\":\"run_01M8WA6ZPN1VW0ER1ZKNVMYG6A\",\"signal\":null,\"step\":\"a2a-jos-handoff\",\"timeout\":false,\"truncated\":false,\"ts\":\"2026-12-02T21:22:48.668Z\"},\"hash\":\"sha256:a739186d3e2954af7c64a479ae172925599f131c6f84cc17e31bb7c9b85fb4e6\",\"kind\":\"receipt\",\"prev\":\"sha256:6f23949a09abd809ca418ace2fcaca9c3a50acc5c2ee87fbed5aa9b01b919409\",\"run\":\"run_01M8WA6ZPN1VW0ER1ZKNVMYG6A\",\"seq\":3,\"ts\":\"2026-12-02T21:22:48.668Z\"}",
+                  "{\"body\":{\"artifact\":\"art_46d5db48ccea2e74dccde5af0f1b43c971508a8f476f0b90e616850e5b486e4c\",\"code\":0,\"ok\":true,\"receipts\":[\"sha256:401b836814d152a00a7c85bda20841a157c3c494f21a8613246245cf94fab1c4\"],\"run\":\"run_01M8WA6ZPN1VW0ER1ZKNVMYG6A\"},\"hash\":\"sha256:0b18d0f564432f2254af5dd891808c3e481f4c5a87cfac3c408477bb52c29f5c\",\"kind\":\"end\",\"prev\":\"sha256:a739186d3e2954af7c64a479ae172925599f131c6f84cc17e31bb7c9b85fb4e6\",\"run\":\"run_01M8WA6ZPN1VW0ER1ZKNVMYG6A\",\"seq\":4,\"ts\":\"2026-12-02T21:22:48.668Z\"}"
+                ],
+                "ledger_verification": {
+                  "ok": true,
+                  "count": 4,
+                  "head": "sha256:0b18d0f564432f2254af5dd891808c3e481f4c5a87cfac3c408477bb52c29f5c",
+                  "run": "run_01M8WA6ZPN1VW0ER1ZKNVMYG6A"
+                }
+              },
+              "kind": "data"
+            }
+          ]
+        }
+      ],
+      "contextId": "0fcdb0fd-f91c-4d81-9e08-35c2eb669808",
+      "history": [
+        {
+          "contextId": "0fcdb0fd-f91c-4d81-9e08-35c2eb669808",
+          "kind": "message",
+          "messageId": "0f08d06e-106a-48ca-a57c-1bbf6bf76f0a",
+          "parts": [
+            {
+              "file": {
+                "bytes": "ewogICJqb3MiOiB7InZlcnNpb24iOiAiMi4wLjAiLCAia2luZCI6ICJhdG9tIn0sCiAgIm1ldGEiOiB7Im5hbWUiOiAiYTJhLWpvcy1oYW5kb2ZmIiwgInZlcnNpb24iOiAiMS4wLjAifSwKICAiaW50ZW50aW9uIjogewogICAgIm9iamVjdGl2ZSI6ICJSZWNlaXZlIGEgSk9TIHRhc2sgb3ZlciBBMkEgYW5kIHJldHVybiBpdHMgdmVyaWZpZWQgcmVzdWx0IiwKICAgICJzdWNjZXNzX2NyaXRlcmlhIjogW3siZXhpdCI6IDB9LCB7InN0ZG91dF9jb250YWlucyI6ICJKT1NfQTJBX09LIn1dCiAgfSwKICAiZ3VhcmRyYWlscyI6IHsibGltaXQiOiB7InNlY29uZHMiOiAyLCAib3V0cHV0X2J5dGVzIjogNDA5NiwgInJldHJpZXMiOiAwfX0sCiAgImV4ZWN1dGlvbiI6IHsiZW5naW5lIjogInNoZWxsIiwgInJ1biI6IFsiZWNobyIsICJKT1NfQTJBX09LIl19Cn0K",
+                "mimeType": "application/vnd.jos+json",
+                "name": "hello.jos"
+              },
+              "kind": "file"
+            }
+          ],
+          "role": "user",
+          "taskId": "4327df3a-8feb-4e55-a03b-c62c45566d0d"
+        }
+      ],
+      "id": "4327df3a-8feb-4e55-a03b-c62c45566d0d",
+      "kind": "task",
+      "status": {
+        "state": "completed",
+        "timestamp": "2026-12-02T21:22:48.670357+00:00"
+      }
+    }
+  },
+  "retrieved": {
+    "id": "get-1",
+    "jsonrpc": "2.0",
+    "result": {
+      "artifacts": [
+        {
+          "artifactId": "a57a2369-8a2f-4d89-a753-4a6953d5d01d",
+          "name": "jos-execution-receipt",
+          "parts": [
+            {
+              "data": {
+                "result": {
+                  "ok": true,
+                  "code": 0,
+                  "run_id": "run_01M8WA6ZPN1VW0ER1ZKNVMYG6A",
+                  "artifact": "art_46d5db48ccea2e74dccde5af0f1b43c971508a8f476f0b90e616850e5b486e4c",
+                  "receipts": [
+                    {
+                      "receipt": "1",
+                      "run_id": "run_01M8WA6ZPN1VW0ER1ZKNVMYG6A",
+                      "step": "a2a-jos-handoff",
+                      "attempt": 1,
+                      "artifact": "art_46d5db48ccea2e74dccde5af0f1b43c971508a8f476f0b90e616850e5b486e4c",
+                      "input_version": "2.0.0",
+                      "capability": "cap_01M8WA6ZPN4SR0TZMGEJC0MM9C",
+                      "engine": "shell",
+                      "isolation": "none",
+                      "inputs_hash": "sha256:6437c70f6c0b385cf8ddd1a22fa911cd77961cdbc2cc14cea6b90ebf8d064ea7",
+                      "ok": true,
+                      "code": 0,
+                      "criteria": [
+                        {
+                          "check": "exit",
+                          "verdict": "pass",
+                          "pass": true,
+                          "detail": "exit 0 (want 0)"
+                        },
+                        {
+                          "check": "stdout_contains",
+                          "verdict": "pass",
+                          "pass": true,
+                          "detail": "found"
+                        }
+                      ],
+                      "exit": 0,
+                      "signal": null,
+                      "duration_ms": 5,
+                      "input_hash": "sha256:8eecfcd17d4d827fc8caa628a367c0eaaba332f305e93c366501b8724ba8414f",
+                      "output_hash": "sha256:a68171e00a228484584ed0fa591faf2fac3dee15f9f259029973803647f2b6f3",
+                      "truncated": false,
+                      "timeout": false,
+                      "ts": "2026-12-02T21:22:48.668Z",
+                      "prev": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+                      "hash": "sha256:401b836814d152a00a7c85bda20841a157c3c494f21a8613246245cf94fab1c4"
+                    }
+                  ],
+                  "output": {
+                    "stdout": "JOS_A2A_OK\n",
+                    "stderr": ""
+                  },
+                  "duration_ms": 7
+                },
+                "ledger": [
+                  "{\"body\":{\"budget\":{},\"cap\":\"cap_01M8WA6ZPN4SR0TZMGEJC0MM9C\",\"context\":{\"ctx_class\":\"local\",\"host_class\":\"localhost\",\"runtime_class\":\"user\"},\"expires\":\"2026-12-02T22:22:48.661Z\",\"issued\":\"2026-12-02T21:22:48.661Z\",\"object\":{\"artifact\":\"art_46d5db48ccea2e74dccde5af0f1b43c971508a8f476f0b90e616850e5b486e4c\",\"kind\":\"atom\"},\"permissions\":[\"blob:read\",\"engine:jos\",\"engine:shell\",\"fs:read:.\",\"fs:write:.\",\"net:none\",\"shell:enable\",\"storage:read:*\",\"storage:write:*\"],\"subject\":{\"id\":\"local\"},\"trust\":\"local-trusted\"},\"hash\":\"sha256:ddda86123a258fac67b053593ddb5b6545bacca8367d92775f95794a7f9e5858\",\"kind\":\"admit\",\"prev\":\"sha256:0000000000000000000000000000000000000000000000000000000000000000\",\"run\":\"run_01M8WA6ZPN1VW0ER1ZKNVMYG6A\",\"seq\":1,\"ts\":\"2026-12-02T21:22:48.662Z\"}",
+                  "{\"body\":{\"artifact\":\"art_46d5db48ccea2e74dccde5af0f1b43c971508a8f476f0b90e616850e5b486e4c\",\"attempt\":1,\"step\":\"a2a-jos-handoff\"},\"hash\":\"sha256:6f23949a09abd809ca418ace2fcaca9c3a50acc5c2ee87fbed5aa9b01b919409\",\"kind\":\"start\",\"prev\":\"sha256:ddda86123a258fac67b053593ddb5b6545bacca8367d92775f95794a7f9e5858\",\"run\":\"run_01M8WA6ZPN1VW0ER1ZKNVMYG6A\",\"seq\":2,\"ts\":\"2026-12-02T21:22:48.663Z\"}",
+                  "{\"body\":{\"artifact\":\"art_46d5db48ccea2e74dccde5af0f1b43c971508a8f476f0b90e616850e5b486e4c\",\"attempt\":1,\"capability\":\"cap_01M8WA6ZPN4SR0TZMGEJC0MM9C\",\"code\":0,\"criteria\":[{\"check\":\"exit\",\"detail\":\"exit 0 (want 0)\",\"pass\":true,\"verdict\":\"pass\"},{\"check\":\"stdout_contains\",\"detail\":\"found\",\"pass\":true,\"verdict\":\"pass\"}],\"duration_ms\":5,\"engine\":\"shell\",\"exit\":0,\"hash\":\"sha256:401b836814d152a00a7c85bda20841a157c3c494f21a8613246245cf94fab1c4\",\"input_hash\":\"sha256:8eecfcd17d4d827fc8caa628a367c0eaaba332f305e93c366501b8724ba8414f\",\"input_version\":\"2.0.0\",\"inputs_hash\":\"sha256:6437c70f6c0b385cf8ddd1a22fa911cd77961cdbc2cc14cea6b90ebf8d064ea7\",\"isolation\":\"none\",\"ok\":true,\"output_hash\":\"sha256:a68171e00a228484584ed0fa591faf2fac3dee15f9f259029973803647f2b6f3\",\"prev\":\"sha256:0000000000000000000000000000000000000000000000000000000000000000\",\"receipt\":\"1\",\"run_id\":\"run_01M8WA6ZPN1VW0ER1ZKNVMYG6A\",\"signal\":null,\"step\":\"a2a-jos-handoff\",\"timeout\":false,\"truncated\":false,\"ts\":\"2026-12-02T21:22:48.668Z\"},\"hash\":\"sha256:a739186d3e2954af7c64a479ae172925599f131c6f84cc17e31bb7c9b85fb4e6\",\"kind\":\"receipt\",\"prev\":\"sha256:6f23949a09abd809ca418ace2fcaca9c3a50acc5c2ee87fbed5aa9b01b919409\",\"run\":\"run_01M8WA6ZPN1VW0ER1ZKNVMYG6A\",\"seq\":3,\"ts\":\"2026-12-02T21:22:48.668Z\"}",
+                  "{\"body\":{\"artifact\":\"art_46d5db48ccea2e74dccde5af0f1b43c971508a8f476f0b90e616850e5b486e4c\",\"code\":0,\"ok\":true,\"receipts\":[\"sha256:401b836814d152a00a7c85bda20841a157c3c494f21a8613246245cf94fab1c4\"],\"run\":\"run_01M8WA6ZPN1VW0ER1ZKNVMYG6A\"},\"hash\":\"sha256:0b18d0f564432f2254af5dd891808c3e481f4c5a87cfac3c408477bb52c29f5c\",\"kind\":\"end\",\"prev\":\"sha256:a739186d3e2954af7c64a479ae172925599f131c6f84cc17e31bb7c9b85fb4e6\",\"run\":\"run_01M8WA6ZPN1VW0ER1ZKNVMYG6A\",\"seq\":4,\"ts\":\"2026-12-02T21:22:48.668Z\"}"
+                ],
+                "ledger_verification": {
+                  "ok": true,
+                  "count": 4,
+                  "head": "sha256:0b18d0f564432f2254af5dd891808c3e481f4c5a87cfac3c408477bb52c29f5c",
+                  "run": "run_01M8WA6ZPN1VW0ER1ZKNVMYG6A"
+                }
+              },
+              "kind": "data"
+            }
+          ]
+        }
+      ],
+      "contextId": "0fcdb0fd-f91c-4d81-9e08-35c2eb669808",
+      "history": [
+        {
+          "contextId": "0fcdb0fd-f91c-4d81-9e08-35c2eb669808",
+          "kind": "message",
+          "messageId": "0f08d06e-106a-48ca-a57c-1bbf6bf76f0a",
+          "parts": [
+            {
+              "file": {
+                "bytes": "ewogICJqb3MiOiB7InZlcnNpb24iOiAiMi4wLjAiLCAia2luZCI6ICJhdG9tIn0sCiAgIm1ldGEiOiB7Im5hbWUiOiAiYTJhLWpvcy1oYW5kb2ZmIiwgInZlcnNpb24iOiAiMS4wLjAifSwKICAiaW50ZW50aW9uIjogewogICAgIm9iamVjdGl2ZSI6ICJSZWNlaXZlIGEgSk9TIHRhc2sgb3ZlciBBMkEgYW5kIHJldHVybiBpdHMgdmVyaWZpZWQgcmVzdWx0IiwKICAgICJzdWNjZXNzX2NyaXRlcmlhIjogW3siZXhpdCI6IDB9LCB7InN0ZG91dF9jb250YWlucyI6ICJKT1NfQTJBX09LIn1dCiAgfSwKICAiZ3VhcmRyYWlscyI6IHsibGltaXQiOiB7InNlY29uZHMiOiAyLCAib3V0cHV0X2J5dGVzIjogNDA5NiwgInJldHJpZXMiOiAwfX0sCiAgImV4ZWN1dGlvbiI6IHsiZW5naW5lIjogInNoZWxsIiwgInJ1biI6IFsiZWNobyIsICJKT1NfQTJBX09LIl19Cn0K",
+                "mimeType": "application/vnd.jos+json",
+                "name": "hello.jos"
+              },
+              "kind": "file"
+            }
+          ],
+          "role": "user",
+          "taskId": "4327df3a-8feb-4e55-a03b-c62c45566d0d"
+        }
+      ],
+      "id": "4327df3a-8feb-4e55-a03b-c62c45566d0d",
+      "kind": "task",
+      "status": {
+        "state": "completed",
+        "timestamp": "2026-12-02T21:22:48.670357+00:00"
+      }
+    }
+  },
+  "unauthenticated_status": 401,
+  "negative_cases": [
+    {
+      "test": "wrong-mime",
+      "response": {
+        "error": {
+          "code": -32602,
+          "message": "Expected inline application/vnd.jos+json"
+        },
+        "id": "wrong-mime",
+        "jsonrpc": "2.0"
+      }
+    },
+    {
+      "test": "invalid-document",
+      "response": {
+        "error": {
+          "code": -32602,
+          "message": "Invalid JOS document"
+        },
+        "id": "invalid-document",
+        "jsonrpc": "2.0"
+      }
+    },
+    {
+      "test": "unauthorized-document",
+      "response": {
+        "error": {
+          "code": -32602,
+          "message": "Document is not authorized by this demo"
+        },
+        "id": "unauthorized-document",
+        "jsonrpc": "2.0"
+      }
+    }
+  ],
+  "exchange_and_negative_checks_ms": 1534.78
+}
